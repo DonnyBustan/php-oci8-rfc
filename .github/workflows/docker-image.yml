@@ -26,7 +26,7 @@ jobs:
     - name: Log in to DOCKERHUB
       uses: docker/login-action@v3
       with:
-        username: "entaahlaah"
+        username: "donnysisi"
         password: ${{ secrets.DOCKERHUBTOKEN }}
     - name: Generate ENV
       id: date
@@ -58,10 +58,10 @@ jobs:
         tags: |
           ghcr.io/${{ env.IMAGE_NAME }}
           ghcr.io/${{ github.repository }}:${{ steps.date.outputs.PHP_VERSION }}
-          entaahlaah/php74-oci8-sapnwrfc:${{ github.ref_name }}
-          entaahlaah/php74-oci8-sapnwrfc:${{ steps.date.outputs.PHP_VERSION }}
+          donnysisi/php-oci8-rfc:${{ github.ref_name }}
+          donnysisi/php-oci8-rfc:${{ steps.date.outputs.PHP_VERSION }}
         labels: |
-          org.opencontainers.image.authors=EntaahLaah
+          org.opencontainers.image.authors=donnysisi
           php.version=${{ steps.date.outputs.PHP_VERSION }}
           nginx.version=${{ steps.date.outputs.NGINX_VERSION }}
         cache-from: type=gha
