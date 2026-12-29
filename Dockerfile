@@ -1,17 +1,19 @@
-FROM php:8.5-fpm
+FROM php:8.6-fpm
 ENV DEBIAN_FRONTEND=noninteractive \
     RFC_TRACE=1 \
     RFC_TRACE_DIR=/var/log/entaah \
     COMPOSER_ALLOW_SUPERUSER=1 \
     PHP_INI_DIR=/usr/local/etc/php \
     ORACLE_HOME=/opt/oracle/instantclient \
-    PATH=/opt/oracle/instantclient:${PATH}
+    PATH=/opt/oracle/instantclient:${PATH} \
+    CFLAGS="-D_GNU_SOURCE -D_DEFAULT_SOURCE -std=gnu99"
 RUN mkdir -p /var/log/entaah && chmod 777 -R /var/log/entaah
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gnupg2 supervisor openssl ca-certificates curl git unzip libxml2-dev libaio-dev wget bash autoconf automake libtool \
     build-essential pkg-config libpng-dev libjpeg-dev libfreetype6-dev libzip-dev zlib1g-dev libpq-dev nano lsb-release
 
-RUN wget http://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb \
+RUN apt-get update && apt-get install -y wget \
+    && wget http://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb \
     && dpkg -i libaio1_0.3.113-4_amd64.deb \
     && rm libaio1_0.3.113-4_amd64.deb    
 
@@ -24,7 +26,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
  && docker-php-ext-install -j"$(nproc)" gd mysqli pdo_mysql pgsql pdo_pgsql zip \
     soap bcmath exif
 COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie    
-RUN pie install phpredis/phpredis
+RUN pie install phpredis/phpredis:dev-develop
 
 RUN mkdir /opt/oracle
 RUN wget https://download.oracle.com/otn_software/linux/instantclient/216000/instantclient-basic-linux.x64-21.6.0.0.0dbru.zip \
