@@ -59,8 +59,8 @@ jobs:
         tags: |
           ghcr.io/${{ env.IMAGE_NAME }}:${{ github.ref_name }}
           ghcr.io/${{ github.repository }}:${{ steps.date.outputs.PHP_VERSION }}
-          DonnyBustan/php-oci8-rfc:${{ github.ref_name }}
-          DonnyBustan/php-oci8-rfc:${{ steps.date.outputs.PHP_VERSION }}
+          donnybustan/php-oci8-rfc:${{ github.ref_name }}
+          donnybustan/php-oci8-rfc:${{ steps.date.outputs.PHP_VERSION }}
         labels: |
           org.opencontainers.image.authors=DonnyBustan
           php.version=${{ steps.date.outputs.PHP_VERSION }}
